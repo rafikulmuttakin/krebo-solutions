@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Environment & platform
+.env
+.env.local
+.env.*.local
+.vercel
+.wrangler
