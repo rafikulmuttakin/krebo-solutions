@@ -36,6 +36,13 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
   const minPrice = Math.round(chosen.reduce((a, s) => a + s.priceJuta[0] * mult, 0) * discount * 10) / 10;
   const maxPrice = Math.round(chosen.reduce((a, s) => a + s.priceJuta[1] * mult, 0) * discount * 10) / 10;
 
+  const formatNum = (val: number) =>
+    Number.isInteger(val)
+      ? String(val)
+      : lang === 'id'
+        ? String(val).replace('.', ',')
+        : String(val);
+
   const minWeeks = chosen.length
     ? Math.max(1, Math.round(chosen.reduce((a, s) => a + s.weeks[0], 0) * 0.7))
     : 0;
@@ -43,26 +50,39 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
     ? Math.max(2, Math.round(chosen.reduce((a, s) => a + s.weeks[1], 0) * 0.75))
     : 0;
 
-  const scaleNames: Record<ScaleType, { id: string; en: string }> = {
-    umkm: { id: 'UMKM / Pemula', en: 'Starter / SME' },
-    bisnis: { id: 'Bisnis Berkembang', en: 'Growing Business' },
-    enterprise: { id: 'Perusahaan / Cabang', en: 'Multi-Branch / Corp' },
+  const scaleNames: Record<ScaleType, { id: string; en: string; shortId: string; shortEn: string }> = {
+    umkm: { id: 'UMKM / Pemula', en: 'Starter / SME', shortId: 'UMKM', shortEn: 'Starter' },
+    bisnis: { id: 'Bisnis Berkembang', en: 'Growing Business', shortId: 'Bisnis', shortEn: 'Business' },
+    enterprise: { id: 'Perusahaan / Cabang', en: 'Multi-Branch / Corp', shortId: 'Perusahaan', shortEn: 'Enterprise' },
   };
 
   const hasCustomRequest = customRequestActive && customRequestText.trim().length > 0;
   const hasAnySelection = chosen.length > 0 || customRequestActive;
 
-  const quoteSummary = `Halo! Saya tertarik membangun proyek teknologi berikut:\n• Skala Usaha: ${scaleNames[scale].id}\n• Layanan Dipilih: ${
-    chosen.length ? chosen.map((c) => c.title.id).join(', ') : hasCustomRequest ? 'Request Khusus' : 'Belum memilih layanan'
-  }${
-    customRequestActive
-      ? `\n• Request Khusus / Order Tambahan: ${customRequestText.trim() || '(Akan dijelaskan saat chat)'}`
-      : ''
-  }\n• Perkiraan Awal: ${
-    chosen.length > 0
-      ? `Rp ${minPrice} jt – Rp ${maxPrice} jt (${minWeeks}–${maxWeeks} minggu)`
-      : 'Menyesuaikan detail request khusus'
-  }\n\nMohon info penawaran & langkah selanjutnya.`;
+  const quoteSummary =
+    lang === 'id'
+      ? `Halo! Saya tertarik membangun proyek teknologi berikut:\n• Skala Usaha: ${scaleNames[scale].id}\n• Layanan Dipilih: ${
+          chosen.length ? chosen.map((c) => c.title.id).join(', ') : hasCustomRequest ? 'Request Khusus' : 'Belum memilih layanan'
+        }${
+          customRequestActive
+            ? `\n• Request Khusus / Order Tambahan: ${customRequestText.trim() || '(Akan dijelaskan saat chat)'}`
+            : ''
+        }\n• Perkiraan Awal: ${
+          chosen.length > 0
+            ? `Rp ${formatNum(minPrice)} jt – Rp ${formatNum(maxPrice)} jt (${minWeeks}–${maxWeeks} minggu)`
+            : 'Menyesuaikan detail request khusus'
+        }\n\nMohon info penawaran & langkah selanjutnya.`
+      : `Hello! I would like to discuss building the following tech project:\n• Business Scale: ${scaleNames[scale].en}\n• Selected Services: ${
+          chosen.length ? chosen.map((c) => c.title.en).join(', ') : hasCustomRequest ? 'Custom Request' : 'None selected'
+        }${
+          customRequestActive
+            ? `\n• Custom Request: ${customRequestText.trim() || '(Will explain via chat)'}`
+            : ''
+        }\n• Ballpark Estimate: ${
+          chosen.length > 0
+            ? `IDR ${formatNum(minPrice)}M – ${formatNum(maxPrice)}M (${minWeeks}–${maxWeeks} weeks)`
+            : 'Based on custom scope'
+        }\n\nPlease share the next steps.`;
 
   const copySummary = async () => {
     try {
@@ -77,9 +97,9 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
   return (
     <section
       id="services"
-      className="border-b border-slate-200/80 bg-slate-50 py-14 sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/50"
+      className="scroll-mt-16 border-b border-slate-200/80 bg-slate-50 py-12 sm:py-16 lg:py-20 dark:border-slate-800/80 dark:bg-slate-900/50"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400">
             {lang === 'id' ? 'LAYANAN & ESTIMASI CEPAT' : 'SERVICES & QUICK ESTIMATE'}
@@ -89,7 +109,7 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
               ? 'Pilih Layanan yang Dibutuhkan & Lihat Perkiraannya'
               : 'Select What You Need & View Instant Estimates'}
           </h2>
-          <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
             {lang === 'id'
               ? 'Centang satu atau beberapa kebutuhan di bawah. Jika memilih 2 layanan atau lebih, estimasi otomatis mendapat hemat paket terpadu 10%.'
               : 'Pick one or multiple solutions below. Bundling 2+ services automatically applies a 10% integrated discount.'}
@@ -98,7 +118,7 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-12">
           {/* Services Checklist Cards */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:col-span-7">
             {SERVICES_DATA.map((service) => {
               const active = selectedModules.includes(service.id);
               return (
@@ -106,19 +126,19 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
                   key={service.id}
                   type="button"
                   onClick={() => onToggleModule(service.id)}
-                  className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                  className={`flex h-full w-full min-w-0 flex-col justify-between rounded-2xl border p-4 text-left transition ${
                     active
                       ? 'border-blue-600 bg-white ring-2 ring-blue-600/20 shadow-sm dark:bg-slate-900'
-                      : 'border-slate-200 bg-white hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900'
+                      : 'border-slate-200 bg-white hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                  <div className="min-w-0 w-full">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <h3 className="min-w-0 break-words text-sm font-extrabold leading-snug text-slate-900 dark:text-white">
                         {service.title[lang]}
                       </h3>
                       <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
                           active
                             ? 'border-blue-600 bg-blue-600 text-white'
                             : 'border-slate-300 dark:border-slate-700'
@@ -131,11 +151,11 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
                       {service.plainBenefit[lang]}
                     </p>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] dark:border-slate-800">
-                    <span className="truncate pr-2 font-medium text-slate-400">
+                  <div className="mt-3.5 flex w-full min-w-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] dark:border-slate-800">
+                    <span className="min-w-0 break-words font-medium leading-snug text-slate-400">
                       {service.examples[lang]}
                     </span>
-                    <span className="shrink-0 font-bold text-blue-600 dark:text-blue-400">
+                    <span className="shrink-0 rounded-md bg-blue-50 px-2 py-0.5 font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                       {service.weeks[0]}–{service.weeks[1]} {lang === 'id' ? 'mgg' : 'wks'}
                     </span>
                   </div>
@@ -143,9 +163,9 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
               );
             })}
 
-            {/* 1 Menu Request Khusus (untuk kebutuhan di luar daftar) */}
+            {/* 1 Menu Request Khusus */}
             <div
-              className={`rounded-2xl border p-4 transition sm:col-span-2 ${
+              className={`min-w-0 rounded-2xl border p-4 transition sm:col-span-2 ${
                 customRequestActive
                   ? 'border-indigo-600 bg-white ring-2 ring-indigo-600/20 shadow-sm dark:bg-slate-900'
                   : 'border-dashed border-indigo-300 bg-indigo-50/50 dark:border-indigo-500/40 dark:bg-indigo-950/20'
@@ -154,11 +174,11 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
               <button
                 type="button"
                 onClick={() => setCustomRequestActive(!customRequestActive)}
-                className="flex w-full items-start justify-between gap-3 text-left"
+                className="flex min-h-[44px] w-full items-start justify-between gap-3 text-left"
               >
                 <div>
                   <div className="flex items-center gap-1.5 text-sm font-extrabold text-indigo-700 dark:text-indigo-300">
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-4 w-4 shrink-0" />
                     <span>
                       {lang === 'id'
                         ? 'Request Khusus / Kebutuhan Lain yang Belum Ada?'
@@ -210,8 +230,8 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
           </div>
 
           {/* Sticky Estimator Summary */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-lg sm:p-6 lg:sticky lg:top-24 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-lg sm:p-6 lg:sticky lg:top-24 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
+            <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                 {lang === 'id' ? 'Ringkasan Kebutuhan Anda' : 'Your Estimate Summary'}
               </h3>
@@ -241,13 +261,14 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
                     key={s}
                     type="button"
                     onClick={() => setScale(s)}
-                    className={`rounded-lg py-2 px-1 text-[11px] font-bold transition sm:text-xs ${
+                    className={`min-h-[38px] rounded-lg px-2 py-1.5 text-xs font-bold leading-tight transition ${
                       scale === s
                         ? 'bg-white text-blue-600 shadow-sm dark:bg-slate-800 dark:text-blue-400'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
-                    {scaleNames[s][lang]}
+                    <span className="sm:hidden">{lang === 'id' ? scaleNames[s].shortId : scaleNames[s].shortEn}</span>
+                    <span className="hidden sm:inline">{scaleNames[s][lang]}</span>
                   </button>
                 ))}
               </div>
@@ -255,22 +276,26 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
 
             {/* Price & Timeline Box */}
             <div className="mt-4 rounded-2xl bg-slate-900 p-5 text-white dark:bg-slate-950">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
                 <span>{lang === 'id' ? 'Perkiraan Investasi' : 'Ballpark Estimate'}</span>
                 {chosen.length >= 2 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-bold text-emerald-300">
                     <Sparkles className="h-3 w-3" /> {lang === 'id' ? 'Hemat 10%' : '10% Off'}
                   </span>
                 )}
               </div>
-              <div className="mt-1 text-2xl font-extrabold sm:text-3xl">
+              <div className="mt-1.5 text-2xl font-extrabold sm:text-3xl">
                 {chosen.length > 0
-                  ? `Rp ${minPrice} – ${maxPrice} jt`
+                  ? lang === 'id'
+                    ? `Rp ${formatNum(minPrice)} – ${formatNum(maxPrice)} jt`
+                    : `IDR ${formatNum(minPrice)}M – ${formatNum(maxPrice)}M`
                   : customRequestActive
                     ? lang === 'id'
                       ? 'Sesuai Request'
                       : 'Custom Quote'
-                    : 'Rp 0'}
+                    : lang === 'id'
+                      ? 'Rp 0'
+                      : 'IDR 0'}
               </div>
               <div className="mt-2 text-xs text-slate-300">
                 {lang === 'id' ? 'Estimasi waktu pengerjaan: ' : 'Est. timeline: '}
@@ -289,7 +314,7 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
             {/* Selected Pills */}
             <div className="mt-4">
               {!hasAnySelection ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs leading-relaxed text-slate-500">
                   {lang === 'id'
                     ? 'Silakan centang layanan di sebelah kiri atau pilih Request Khusus.'
                     : 'Please select any service or use Custom Request.'}
@@ -305,9 +330,9 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
                     </span>
                   ))}
                   {customRequestActive && (
-                    <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <span className="max-w-full break-words rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
                       ✨ {lang === 'id' ? 'Request Khusus' : 'Custom Request'}
-                      {customRequestText.trim() ? `: ${customRequestText.trim().slice(0, 40)}${customRequestText.trim().length > 40 ? '...' : ''}` : ''}
+                      {customRequestText.trim() ? `: ${customRequestText.trim()}` : ''}
                     </span>
                   )}
                 </div>
@@ -319,9 +344,9 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
                 href={buildWhatsAppUrl(quoteSummary)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-center text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4 shrink-0" />
                 <span>
                   {lang === 'id'
                     ? `Kirim ke WhatsApp (${SITE_CONFIG.whatsappDisplay})`
@@ -332,7 +357,7 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
               <button
                 type="button"
                 onClick={copySummary}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>
@@ -345,7 +370,7 @@ export const ServicesAndEstimator: React.FC<ServicesAndEstimatorProps> = ({
                       : 'Copy Summary'}
                 </span>
               </button>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] leading-relaxed text-slate-400">
                 {lang === 'id'
                   ? '*Angka bersifat perkiraan awal dan fleksibel menyesuaikan fitur yang disepakati.'
                   : '*Indicative estimate, adjustable to your final scope.'}

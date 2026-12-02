@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   MessageCircle,
@@ -29,6 +29,31 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
   const [gpsDone, setGpsDone] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
 
+  useEffect(() => {
+    setRfidDone(false);
+    setGateOpen(false);
+    setFailover(false);
+    setAiStep(0);
+    setGpsDone(false);
+    setOrderDone(false);
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   const waMsg =
@@ -41,18 +66,30 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       case 'pos_pesantren':
         return (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="text-xs font-bold leading-relaxed text-slate-600 dark:text-slate-300">
               {rfidDone
-                ? '✓ Kartu Terbaca • Struk Tercetak • Notif WhatsApp Terkirim!'
-                : 'Tempel kartu RFID atau scan QRIS untuk uji transaksi otomatis.'}
+                ? lang === 'id'
+                  ? '✓ Kartu Terbaca • Struk Tercetak • Notif WhatsApp Terkirim!'
+                  : '✓ Card Read • Receipt Printed • WhatsApp Alert Sent!'
+                : lang === 'id'
+                  ? 'Tempel kartu RFID atau scan QRIS untuk uji transaksi otomatis.'
+                  : 'Tap an RFID card or scan QRIS to test instant checkout.'}
             </div>
             <button
               type="button"
               onClick={() => setRfidDone(!rfidDone)}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
             >
               <Play className="h-3.5 w-3.5" />
-              <span>{rfidDone ? 'Ulangi Simulasi' : 'Simulasikan Tap Kartu / QRIS'}</span>
+              <span>
+                {rfidDone
+                  ? lang === 'id'
+                    ? 'Ulangi Simulasi'
+                    : 'Reset Simulation'
+                  : lang === 'id'
+                    ? 'Simulasikan Tap Kartu / QRIS'
+                    : 'Simulate Card Tap / QRIS'}
+              </span>
             </button>
           </div>
         );
@@ -60,16 +97,30 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       case 'iot_parking':
         return (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
-              {gateOpen ? '✓ Tiket QR Valid — Palang Terbuka Otomatis! (14 Slot Kosong)' : 'Pintu Masuk Parkir Siaga (15 Slot Kosong)'}
+            <div className="text-xs font-bold leading-relaxed text-slate-700 dark:text-slate-200">
+              {gateOpen
+                ? lang === 'id'
+                  ? '✓ Tiket QR Valid — Palang Terbuka Otomatis! (14 Slot Kosong)'
+                  : '✓ Valid QR Ticket — Gate Opened Automatically! (14 Bays Free)'
+                : lang === 'id'
+                  ? 'Pintu Masuk Parkir Siaga (15 Slot Kosong)'
+                  : 'Parking Entry Gate Ready (15 Bays Free)'}
             </div>
             <button
               type="button"
               onClick={() => setGateOpen(!gateOpen)}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
             >
               <QrCode className="h-4 w-4" />
-              <span>{gateOpen ? 'Tutup Palang' : 'Scan Tiket QR Masuk'}</span>
+              <span>
+                {gateOpen
+                  ? lang === 'id'
+                    ? 'Tutup Palang'
+                    : 'Close Gate'
+                  : lang === 'id'
+                    ? 'Scan Tiket QR Masuk'
+                    : 'Scan Entry QR Ticket'}
+              </span>
             </button>
           </div>
         );
@@ -77,43 +128,61 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       case 'network':
         return (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-600">
-              <Wifi className="h-4 w-4" />
+            <div className="flex items-start gap-2 text-xs font-bold leading-relaxed text-emerald-600">
+              <Wifi className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 {failover
-                  ? 'ISP Utama Gangguan → Otomatis Pindah ke ISP Cadangan (< 2 detik)!'
-                  : 'Semua Cabang Online Normal + Backup Server Harian Aktif'}
+                  ? lang === 'id'
+                    ? 'ISP Utama Gangguan → Otomatis Pindah ke ISP Cadangan (< 2 detik)!'
+                    : 'Primary ISP Outage → Auto-Switched to Backup ISP (< 2 seconds)!'
+                  : lang === 'id'
+                    ? 'Semua Cabang Online Normal + Backup Server Harian Aktif'
+                    : 'All Branches Online + Daily Cloud Backups Active'}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setFailover(!failover)}
-              className="mt-3 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white dark:bg-blue-600"
+              className="mt-3 min-h-[42px] rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
             >
-              {failover ? 'Pulihkan ISP Utama' : 'Uji Internet Utama Putus'}
+              {failover
+                ? lang === 'id'
+                  ? 'Pulihkan ISP Utama'
+                  : 'Restore Primary ISP'
+                : lang === 'id'
+                  ? 'Uji Internet Utama Putus'
+                  : 'Test Primary ISP Failover'}
             </button>
           </div>
         );
 
       case 'ai': {
-        const samples = [
-          { q: 'Apakah stok barang masih ada & berapa harganya?', a: 'Stok tersedia 24 unit! Harga paket Rp 150.000. Mau saya catatkan pesanannya?' },
-          { q: 'Bisa jadwalkan kunjungan teknisi besok pagi?', a: 'Bisa! Jadwal besok jam 09:30 sudah dicatat dan diteruskan ke admin.' },
-        ];
+        const samples =
+          lang === 'id'
+            ? [
+                { q: 'Apakah stok barang masih ada & berapa harganya?', a: 'Stok tersedia 24 unit! Harga paket Rp 150.000. Mau saya catatkan pesanannya?' },
+                { q: 'Bisa jadwalkan kunjungan teknisi besok pagi?', a: 'Bisa! Jadwal besok jam 09:30 sudah dicatat dan diteruskan ke admin.' },
+              ]
+            : [
+                { q: 'Is this item in stock and what is the price?', a: '24 units are ready! Package price is IDR 150,000. Should I log your order?' },
+                { q: 'Can we book a technician visit tomorrow morning?', a: 'Sure! Tomorrow 09:30 AM slot has been logged and sent to our team.' },
+              ];
         const s = samples[aiStep % samples.length];
         return (
           <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="rounded-xl bg-blue-600 px-3 py-2 text-xs text-white">Pembeli: “{s.q}”</div>
-            <div className="rounded-xl bg-white px-3 py-2 text-xs text-slate-800 dark:bg-slate-950 dark:text-slate-200">
+            <div className="rounded-xl bg-blue-600 px-3 py-2 text-xs leading-relaxed text-white">
+              {lang === 'id' ? 'Pelanggan' : 'Customer'}: “{s.q}”
+            </div>
+            <div className="rounded-xl bg-white px-3 py-2 text-xs leading-relaxed text-slate-800 dark:bg-slate-950 dark:text-slate-200">
               AI Agent: {s.a}
             </div>
             <button
               type="button"
               onClick={() => setAiStep((x) => x + 1)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Coba Contoh Chat Lain</span>
+              <span>{lang === 'id' ? 'Coba Contoh Chat Lain' : 'Try Another Prompt'}</span>
             </button>
           </div>
         );
@@ -122,15 +191,27 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       case 'mobile':
         return (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs font-bold">
-              {gpsDone ? '✓ Lokasi GPS Sesuai & Foto Bukti Pekerjaan Terkirim!' : 'Siap lapor kehadiran & hasil kerja di lokasi.'}
+            <div className="text-xs font-bold leading-relaxed">
+              {gpsDone
+                ? lang === 'id'
+                  ? '✓ Lokasi GPS Sesuai & Foto Bukti Pekerjaan Terkirim!'
+                  : '✓ GPS Location Verified & Work Photo Uploaded!'
+                : lang === 'id'
+                  ? 'Siap lapor kehadiran & hasil kerja di lokasi.'
+                  : 'Ready to submit verified check-in & field proof.'}
             </div>
             <button
               type="button"
               onClick={() => setGpsDone(!gpsDone)}
-              className="mt-3 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white"
+              className="mt-3 min-h-[42px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
             >
-              {gpsDone ? 'Reset Simulasi' : 'Simulasikan Absen GPS + Foto'}
+              {gpsDone
+                ? lang === 'id'
+                  ? 'Reset Simulasi'
+                  : 'Reset Simulation'
+                : lang === 'id'
+                  ? 'Simulasikan Absen GPS + Foto'
+                  : 'Simulate GPS Check-in + Photo'}
             </button>
           </div>
         );
@@ -138,15 +219,27 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       default:
         return (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs font-bold">
-              {orderDone ? '✓ Pesanan Diproses — Invoice PDF & Stok Terupdate Otomatis!' : 'Keranjang order mitra siap dikirim (10 karton).'}
+            <div className="text-xs font-bold leading-relaxed">
+              {orderDone
+                ? lang === 'id'
+                  ? '✓ Pesanan Diproses — Invoice PDF & Stok Terupdate Otomatis!'
+                  : '✓ Order Processed — PDF Invoice & Stock Updated!'
+                : lang === 'id'
+                  ? 'Keranjang order mitra siap dikirim (10 karton).'
+                  : 'Partner wholesale cart ready to submit (10 cartons).'}
             </div>
             <button
               type="button"
               onClick={() => setOrderDone(!orderDone)}
-              className="mt-3 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white"
+              className="mt-3 min-h-[42px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
             >
-              {orderDone ? 'Ulangi Simulasi' : 'Buat Order & Invoice Otomatis'}
+              {orderDone
+                ? lang === 'id'
+                  ? 'Ulangi Simulasi'
+                  : 'Reset Simulation'
+                : lang === 'id'
+                  ? 'Buat Order & Invoice Otomatis'
+                  : 'Generate Order & PDF Invoice'}
             </button>
           </div>
         );
@@ -158,6 +251,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
+      aria-labelledby="modal-title"
       onClick={onClose}
     >
       <div
@@ -169,7 +263,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
               {project.categoryLabel[lang]}
             </span>
-            <h3 className="mt-2 text-lg font-extrabold text-slate-900 sm:text-xl dark:text-white">
+            <h3 id="modal-title" className="mt-2 text-lg font-extrabold text-slate-900 sm:text-xl dark:text-white">
               {project.title[lang]}
             </h3>
           </div>
@@ -177,7 +271,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 dark:border-slate-800"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900"
           >
             <X className="h-4 w-4" />
           </button>
@@ -209,20 +303,20 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             {project.impact.map((imp) => (
               <div
                 key={imp.id}
-                className="flex items-center gap-2 rounded-xl bg-emerald-50/80 px-3.5 py-2.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                className="flex items-start gap-2 rounded-xl bg-emerald-50/80 px-3.5 py-2.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{imp[lang]}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end dark:border-slate-800">
+        <div className="mt-6 flex flex-col-reverse gap-2.5 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end dark:border-slate-800">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 dark:border-slate-700 dark:text-slate-300"
+            className="min-h-[44px] rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
           >
             {lang === 'id' ? 'Tutup' : 'Close'}
           </button>
@@ -230,9 +324,9 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             href={buildWhatsAppUrl(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4 shrink-0" />
             <span>{lang === 'id' ? 'Mau Sistem Seperti Ini? Chat WA' : 'Build Similar on WhatsApp'}</span>
           </a>
         </div>

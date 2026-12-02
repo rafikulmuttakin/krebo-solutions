@@ -35,7 +35,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
       <Navbar
         lang={lang}
         onToggleLang={() => setLang((l) => (l === 'id' ? 'en' : 'id'))}
@@ -67,17 +67,18 @@ export function App() {
         onClose={() => setActiveProject(null)}
       />
 
-      {/* Responsive Sticky Mobile Action Bar + Desktop Floating WA */}
-      <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+      {/* Responsive Floating WhatsApp CTA */}
+      <div className="fixed bottom-3 right-3 z-40 sm:bottom-6 sm:right-6">
         <a
           href={buildWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat WhatsApp"
-          className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-xs font-extrabold text-white shadow-xl shadow-emerald-600/30 transition hover:scale-105 hover:bg-emerald-700 sm:px-5 sm:py-3.5 sm:text-sm"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xl shadow-emerald-600/30 transition hover:scale-105 hover:bg-emerald-700 sm:px-5 sm:py-3.5 sm:text-sm"
         >
-          <MessageCircle className="h-5 w-5" />
-          <span>{lang === 'id' ? 'Chat WhatsApp' : 'WhatsApp'}</span>
+          <MessageCircle className="h-5 w-5 shrink-0" />
+          <span className="min-[380px]:hidden">WA</span>
+          <span className="hidden min-[380px]:inline">{lang === 'id' ? 'Chat WhatsApp' : 'WhatsApp'}</span>
         </a>
       </div>
     </div>
