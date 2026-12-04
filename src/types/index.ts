@@ -46,8 +46,8 @@ export interface PortfolioProject {
   simType: 'website' | 'mobile' | 'ai' | 'pos_pesantren' | 'network' | 'iot_parking';
 }
 
-export interface FaqItem {
+export interface BudgetOption {
   id: string;
-  question: LocalizedText;
-  answer: LocalizedText;
+  label: LocalizedText;
+  hint: LocalizedText;
 }

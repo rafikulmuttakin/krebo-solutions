@@ -19,8 +19,9 @@ export const KreboLogo: React.FC<KreboLogoProps> = ({ className = 'h-9 w-9' }) =
     >
       <defs>
         <linearGradient id="krebo-bg" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2563EB" />
-          <stop offset="100%" stopColor="#4338CA" />
+          <stop offset="0%" stopColor="#7A0926" />
+          <stop offset="55%" stopColor="#5C0017" />
+          <stop offset="100%" stopColor="#29030C" />
         </linearGradient>
       </defs>
 
@@ -49,7 +50,7 @@ export const KreboLogo: React.FC<KreboLogoProps> = ({ className = 'h-9 w-9' }) =
       {/* Minimalist Face Silhouette */}
       <path
         d="M16 24.5C16 21.8 18.4 20.5 24 20.5C29.6 20.5 32 21.8 32 24.5V29.5C32 34.4 28.4 37.8 24 37.8C19.6 37.8 16 34.4 16 29.5V24.5Z"
-        fill="#0F172A"
+        fill="#111827"
       />
 
       {/* Forehead Curly Bangs */}
@@ -58,8 +59,8 @@ export const KreboLogo: React.FC<KreboLogoProps> = ({ className = 'h-9 w-9' }) =
       <circle cx="28.5" cy="21.5" r="2.6" fill="#FFFFFF" />
 
       {/* Smart Tech Glasses / Visor */}
-      <rect x="17.2" y="25.6" width="5.8" height="4.2" rx="1.5" fill="#38BDF8" />
-      <rect x="25" y="25.6" width="5.8" height="4.2" rx="1.5" fill="#38BDF8" />
+      <rect x="17.2" y="25.6" width="5.8" height="4.2" rx="1.5" fill="#FDE68A" />
+      <rect x="25" y="25.6" width="5.8" height="4.2" rx="1.5" fill="#FDE68A" />
       <path d="M23 27.4H25" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
 
       {/* Friendly Smile */}
@@ -70,8 +71,8 @@ export const KreboLogo: React.FC<KreboLogoProps> = ({ className = 'h-9 w-9' }) =
         strokeLinecap="round"
       />
 
-      {/* Subtle Tech Node Accent */}
-      <circle cx="38.5" cy="9.8" r="2.3" fill="#34D399" />
+      {/* Subtle Gold/Rose Tech Node Accent */}
+      <circle cx="38.5" cy="9.8" r="2.3" fill="#FBBF24" />
     </svg>
   );
 };

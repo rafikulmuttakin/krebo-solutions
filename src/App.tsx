@@ -23,6 +23,23 @@ export function App() {
     else root.classList.remove('dark');
   }, [darkMode]);
 
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'auto' });
+    });
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (target) {
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+    }
+  }, []);
+
   const handleJumpToDemo = (tab: HeroGoalOption['demoTab']) => {
     setActiveDemoTab(tab);
     document.getElementById('demos')?.scrollIntoView({ behavior: 'smooth' });
@@ -68,15 +85,15 @@ export function App() {
       />
 
       {/* Responsive Floating WhatsApp CTA */}
-      <div className="fixed bottom-3 right-3 z-40 sm:bottom-6 sm:right-6">
+      <div className="fixed bottom-3 right-3 z-40 sm:bottom-5 sm:right-5">
         <a
           href={buildWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat WhatsApp"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-emerald-600 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xl shadow-emerald-600/30 transition hover:scale-105 hover:bg-emerald-700 sm:px-5 sm:py-3.5 sm:text-sm"
+          className="btn-maroon inline-flex min-h-[42px] items-center gap-2 rounded-full px-3.5 py-2 text-xs font-extrabold sm:px-4 sm:py-2.5 sm:text-sm"
         >
-          <MessageCircle className="h-5 w-5 shrink-0" />
+          <MessageCircle className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
           <span className="min-[380px]:hidden">WA</span>
           <span className="hidden min-[380px]:inline">{lang === 'id' ? 'Chat WhatsApp' : 'WhatsApp'}</span>
         </a>

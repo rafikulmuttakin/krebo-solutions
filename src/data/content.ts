@@ -1,5 +1,5 @@
 import {
-  FaqItem,
+  BudgetOption,
   HeroGoalOption,
   PortfolioProject,
   ServiceItem,
@@ -15,26 +15,77 @@ export const UI_COPY = {
   },
   hero: {
     badge: {
-      id: 'Konsultasi Gratis • Bahasa Santai & Mudah Dipahami',
-      en: 'Free Consultation • Plain Language, Zero Jargon',
+      id: 'Partner Teknologi Bisnis & Startup • Konsultasi Gratis',
+      en: 'Business & Startup Tech Partner • Free Consultation',
     },
     title: {
-      id: 'Solusi Teknologi Lengkap agar Bisnis Anda Lebih Rapi & Cepat Berkembang.',
-      en: 'Complete Tech Solutions to Make Your Business Faster & Better Organized.',
+      id: 'Solusi Teknologi Lengkap agar Bisnis & Startup Anda Cepat Berkembang.',
+      en: 'Complete Tech Solutions to Scale Your Business & Startup Faster.',
     },
     subtitle: {
-      id: 'Butuh Website, Aplikasi HP, AI Agent, Sistem Kasir, Jaringan Kantor, Server, atau Alat Pintar IoT? Tidak perlu pusing soal teknis—kami buatkan sampai tim Anda mahir memakainya.',
-      en: 'Need a Website, Mobile App, AI Agent, POS System, Office Network, Cloud Server, or Smart IoT? Skip the tech headaches—we build it ready for your team.',
+      id: 'Butuh Website, Aplikasi HP, AI Agent, Sistem Kasir, Jaringan, Server, atau Alat IoT? Anda dapat memesan paket siap pakai maupun sistem custom bisnis & startup sesuai budget.',
+      en: 'Need a Website, Mobile App, AI Agent, POS, Network, Server, or Smart IoT? Order ready modules or custom business & startup systems tailored to your budget.',
     },
     primaryBtn: { id: 'Konsultasi Gratis via WhatsApp', en: 'Free Consultation via WhatsApp' },
-    secondaryBtn: { id: 'Hitung Perkiraan Biaya', en: 'Estimate Budget' },
+    secondaryBtn: { id: 'Atur Layanan & Budget', en: 'Configure Scope & Budget' },
   },
 };
+
+export const BUDGET_OPTIONS: BudgetOption[] = [
+  {
+    id: 'flexible',
+    label: { id: 'Fleksibel / Diskusi', en: 'Flexible / Discuss' },
+    hint: {
+      id: 'Kami bantu hitungkan opsi paling efisien sebelum pengerjaan.',
+      en: 'We recommend the most cost-effective architecture first.',
+    },
+  },
+  {
+    id: 'under_3',
+    label: { id: '< Rp 3 Jt', en: '< IDR 3M' },
+    hint: {
+      id: 'Cocok untuk landing page, MVP awal, atau bot/integrasi ringan.',
+      en: 'Ideal for landing pages, lean MVPs, or focused automation.',
+    },
+  },
+  {
+    id: '3_to_10',
+    label: { id: 'Rp 3 – 10 Jt', en: 'IDR 3M – 10M' },
+    hint: {
+      id: 'Ideal untuk sistem bisnis, kasir POS, AI Agent, atau web app custom.',
+      en: 'Great for business portals, POS, AI Agents, or custom web apps.',
+    },
+  },
+  {
+    id: '10_to_25',
+    label: { id: 'Rp 10 – 25 Jt', en: 'IDR 10M – 25M' },
+    hint: {
+      id: 'Tepat untuk aplikasi startup Android/iOS, ERP, atau multi-sistem.',
+      en: 'Built for startup mobile apps, custom ERP, or integrated suites.',
+    },
+  },
+  {
+    id: 'over_25',
+    label: { id: '> Rp 25 Jt', en: '> IDR 25M' },
+    hint: {
+      id: 'Solusi enterprise penuh dengan skala besar, hardware IoT & SLA prioritas.',
+      en: 'Full-scale enterprise architecture, IoT fleets & priority SLA.',
+    },
+  },
+  {
+    id: 'custom',
+    label: { id: 'Tulis Nominal', en: 'Custom Budget' },
+    hint: {
+      id: 'Tulis anggaran spesifik Anda — scope fitur kami sesuaikan dengan target.',
+      en: 'Enter your target budget — we tailor the scope to match cleanly.',
+    },
+  },
+];
 
 export const HERO_GOALS: HeroGoalOption[] = [
   {
     id: 'website',
-    shortLabel: { id: '🌐 Website & Toko', en: '🌐 Website & Store' },
+    shortLabel: { id: 'Website & Toko', en: 'Website & Store' },
     headline: {
       id: 'Usaha tampil terpercaya & bisa terima order 24 jam',
       en: 'Look credible online & accept orders 24/7',
@@ -49,7 +100,7 @@ export const HERO_GOALS: HeroGoalOption[] = [
   },
   {
     id: 'ai',
-    shortLabel: { id: '🤖 AI Agent', en: '🤖 AI Agent' },
+    shortLabel: { id: 'AI Agent', en: 'AI Agent' },
     headline: {
       id: 'AI Agent cerdas yang bantu kerja, balas pesan & proses data otomatis',
       en: 'Smart AI Agent that automates tasks, messages & data workflows',
@@ -64,7 +115,7 @@ export const HERO_GOALS: HeroGoalOption[] = [
   },
   {
     id: 'mobile',
-    shortLabel: { id: '📱 Aplikasi HP', en: '📱 Mobile App' },
+    shortLabel: { id: 'Aplikasi HP', en: 'Mobile App' },
     headline: {
       id: 'Aplikasi Android/iOS khusus untuk pelanggan atau tim lapangan',
       en: 'Dedicated Android/iOS app for customers or field teams',
@@ -79,7 +130,7 @@ export const HERO_GOALS: HeroGoalOption[] = [
   },
   {
     id: 'business',
-    shortLabel: { id: '🏪 Kasir & Bisnis', en: '🏪 POS & Business' },
+    shortLabel: { id: 'Kasir & Bisnis', en: 'POS & Business' },
     headline: {
       id: 'Kasir cepat, stok terpantau & pembukuan tanpa selisih',
       en: 'Fast checkout, live stock & error-free bookkeeping',
@@ -94,7 +145,7 @@ export const HERO_GOALS: HeroGoalOption[] = [
   },
   {
     id: 'network',
-    shortLabel: { id: '📡 Jaringan & Server', en: '📡 Network & Server' },
+    shortLabel: { id: 'Jaringan & Server', en: 'Network & Server' },
     headline: {
       id: 'Internet kantor stabil anti-putus & server aman ter-backup',
       en: 'Reliable fail-safe office WiFi & backed-up cloud servers',
@@ -109,7 +160,7 @@ export const HERO_GOALS: HeroGoalOption[] = [
   },
   {
     id: 'iot',
-    shortLabel: { id: '⚙️ Alat Pintar IoT', en: '⚙️ Smart IoT' },
+    shortLabel: { id: 'Alat Pintar IoT', en: 'Smart IoT' },
     headline: {
       id: 'Pantau suhu, kebun, parkir, atau kartu akses langsung dari HP',
       en: 'Monitor farms, parking gates, or RFID cards straight from your phone',
@@ -365,81 +416,34 @@ export const PORTFOLIO_DATA: PortfolioProject[] = [
 export const PROCESS_STEPS = [
   {
     num: '01',
-    title: { id: 'Ngobrol Santai (Gratis)', en: 'Free Friendly Chat' },
+    title: { id: 'Diskusi Kebutuhan & Target', en: 'Scope & Goal Alignment' },
     desc: {
-      id: 'Ceritakan masalah bisnis Anda dengan bahasa sehari-hari. Kami bantu pilih solusi paling pas & hemat.',
-      en: 'Tell us your business bottlenecks in plain words. We help pick the most practical solution.',
+      id: 'Ceritakan kebutuhan bisnis atau startup serta kisaran budget Anda. Kami susun rekomendasi teknis yang paling tepat sasaran.',
+      en: 'Share your business or startup goals along with your target budget so we design the leanest right-fit solution.',
     },
   },
   {
     num: '02',
-    title: { id: 'Lihat Rancangan & Biaya', en: 'Clear Plan & Quote' },
+    title: { id: 'Rancangan & Penawaran Jelas', en: 'Clear Blueprint & Quote' },
     desc: {
-      id: 'Anda lihat gambaran tampilannya beserta rincian biaya & waktu yang transparan sebelum pengerjaan dimulai.',
-      en: 'Review visual previews, transparent pricing, and timeline before any work begins.',
+      id: 'Anda meninjau alur tampilan, fitur prioritas sesuai budget, serta jadwal pengerjaan transparan sebelum proyek dimulai.',
+      en: 'Review visual architecture, budget-matched deliverables, and transparent timelines before any work begins.',
     },
   },
   {
     num: '03',
-    title: { id: 'Dibuat & Dicoba Bersama', en: 'Build & Test Together' },
+    title: { id: 'Pembangunan & Uji Coba Berkala', en: 'Iterative Build & Review' },
     desc: {
-      id: 'Progres bisa dipantau berkala dan langsung Anda uji coba supaya hasilnya benar-benar nyaman dipakai.',
-      en: 'Track steady progress and test early previews so everything feels effortless to use.',
+      id: 'Progres dilaporkan secara berkala dan langsung dapat Anda uji coba agar hasil akhir sesuai ekspektasi operasional.',
+      en: 'Track steady progress and test staging previews hands-on so the final product fits real operations.',
     },
   },
   {
     num: '04',
-    title: { id: 'Siap Pakai & Dibimbing', en: 'Launch & Team Training' },
+    title: { id: 'Serah Terima, Training & Garansi', en: 'Launch, Training & Support' },
     desc: {
-      id: 'Sistem kami pasang sampai jalan, tim Anda diajari cara pakainya, dan ada garansi pendampingan.',
-      en: 'We deploy everything cleanly, train your staff, and back it up with ongoing support.',
-    },
-  },
-];
-
-export const FAQ_DATA: FaqItem[] = [
-  {
-    id: 'f1',
-    question: {
-      id: 'Saya kurang paham istilah IT, apakah tetap bisa konsultasi?',
-      en: 'I do not know technical IT terms—can I still consult?',
-    },
-    answer: {
-      id: 'Tentu saja! Anda cukup ceritakan kendala usaha Anda (misal: "saya mau kasir yang laporannya masuk HP" atau "saya mau WhatsApp dibalas otomatis"). Kami yang urus sisi teknisnya dari awal sampai beres.',
-      en: 'Of course! Just tell us what you want to achieve in everyday words and we handle all technical details end-to-end.',
-    },
-  },
-  {
-    id: 'f2',
-    question: {
-      id: 'Apakah bisa pesan satu layanan dulu lalu ditambah nanti?',
-      en: 'Can I start with one module now and expand later?',
-    },
-    answer: {
-      id: 'Bisa banget. Anda dapat mulai dari Website atau AI Agent saja terlebih dahulu, lalu di kemudian hari disambungkan dengan Aplikasi HP, Kasir, Server, atau Alat IoT tanpa harus bongkar ulang dari nol.',
-      en: 'Yes! Start with a single module like a Website or AI Agent, then seamlessly add Mobile Apps, POS, Cloud, or IoT later.',
-    },
-  },
-  {
-    id: 'f3',
-    question: {
-      id: 'Bagaimana sistem pembayaran dan kepemilikan aksesnya?',
-      en: 'How do payments and account ownership work?',
-    },
-    answer: {
-      id: 'Pembayaran bisa bertahap (DP setelah sepakat, pelunasan saat sistem siap pakai). Semua domain, server, dan source code diserahkan penuh menjadi milik Anda.',
-      en: 'Payments are milestone-based, and 100% of domains, servers, and source code are handed over to you.',
-    },
-  },
-  {
-    id: 'f4',
-    question: {
-      id: 'Apakah ada garansi & bantuan kalau nanti butuh panduan?',
-      en: 'Is there warranty and support after launch?',
-    },
-    answer: {
-      id: 'Setiap proyek sudah termasuk panduan pemakaian singkat untuk tim Anda serta garansi perbaikan gratis dan bantuan langsung via WhatsApp.',
-      en: 'Every delivery includes concise team training guides, free bug-fix warranty, and direct WhatsApp assistance.',
+      id: 'Sistem dipasang sampai berjalan stabil, tim Anda dipandu cara pengoperasiannya, lengkap dengan garansi pendampingan.',
+      en: 'We deploy cleanly to production, train your staff, and back everything with warranty support.',
     },
   },
 ];

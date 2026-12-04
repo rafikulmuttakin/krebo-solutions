@@ -9,32 +9,45 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+        maroon: {
+          50: '#faf4f6',
+          100: '#f4e6ea',
+          200: '#e7ccd4',
+          300: '#d6a4b3',
+          400: '#c47589',
+          500: '#8f243d',
+          600: '#5c0017',
+          700: '#470011',
+          800: '#370310',
+          900: '#29030c',
+          950: '#190106',
         },
+      },
+      transitionTimingFunction: {
+        soft: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 5s ease-in-out infinite',
-        'marquee': 'marquee 28s linear infinite',
+        'pulse-soft': 'pulseSoft 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'breathe': 'breathe 8s ease-in-out infinite',
+        'panel-in': 'panelIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'modal-in': 'modalIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
+        pulseSoft: {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.55', transform: 'scale(0.92)' },
         },
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
+        breathe: {
+          '0%, 100%': { opacity: '0.45' },
+          '50%': { opacity: '0.95' },
+        },
+        panelIn: {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        modalIn: {
+          '0%': { opacity: '0', transform: 'translateY(14px) scale(0.98)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
       },
     },

@@ -78,7 +78,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <button
               type="button"
               onClick={() => setRfidDone(!rfidDone)}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-maroon-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-maroon-700 active:scale-[0.98]"
             >
               <Play className="h-3.5 w-3.5" />
               <span>
@@ -109,7 +109,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <button
               type="button"
               onClick={() => setGateOpen(!gateOpen)}
-              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+              className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-maroon-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-maroon-700 active:scale-[0.98]"
             >
               <QrCode className="h-4 w-4" />
               <span>
@@ -128,7 +128,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       case 'network':
         return (
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-start gap-2 text-xs font-bold leading-relaxed text-emerald-600">
+            <div className="flex items-start gap-2 text-xs font-bold leading-relaxed text-emerald-600 dark:text-emerald-400">
               <Wifi className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 {failover
@@ -143,7 +143,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <button
               type="button"
               onClick={() => setFailover(!failover)}
-              className="mt-3 min-h-[42px] rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+              className="mt-3 min-h-[42px] rounded-xl bg-maroon-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-maroon-700 active:scale-[0.98]"
             >
               {failover
                 ? lang === 'id'
@@ -170,7 +170,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
         const s = samples[aiStep % samples.length];
         return (
           <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="rounded-xl bg-blue-600 px-3 py-2 text-xs leading-relaxed text-white">
+            <div className="rounded-xl bg-maroon-600 px-3 py-2 text-xs leading-relaxed text-white">
               {lang === 'id' ? 'Pelanggan' : 'Customer'}: “{s.q}”
             </div>
             <div className="rounded-xl bg-white px-3 py-2 text-xs leading-relaxed text-slate-800 dark:bg-slate-950 dark:text-slate-200">
@@ -179,7 +179,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <button
               type="button"
               onClick={() => setAiStep((x) => x + 1)}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-maroon-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-maroon-700 active:scale-[0.98]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>{lang === 'id' ? 'Coba Contoh Chat Lain' : 'Try Another Prompt'}</span>
@@ -203,7 +203,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <button
               type="button"
               onClick={() => setGpsDone(!gpsDone)}
-              className="mt-3 min-h-[42px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+              className="mt-3 min-h-[42px] rounded-xl bg-maroon-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-maroon-700 active:scale-[0.98]"
             >
               {gpsDone
                 ? lang === 'id'
@@ -231,7 +231,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             <button
               type="button"
               onClick={() => setOrderDone(!orderDone)}
-              className="mt-3 min-h-[42px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+              className="mt-3 min-h-[42px] rounded-xl bg-maroon-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:bg-maroon-700 active:scale-[0.98]"
             >
               {orderDone
                 ? lang === 'id'
@@ -255,12 +255,12 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-slate-200 bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6 dark:border-slate-800 dark:bg-slate-950"
+        className="animate-modal-in max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-slate-200 border-t-4 border-t-maroon-600 bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6 dark:border-slate-800 dark:border-t-maroon-500 dark:bg-slate-950"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
           <div>
-            <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+            <span className="rounded-lg bg-maroon-50 px-2.5 py-1 text-xs font-bold text-maroon-600 dark:bg-maroon-950/60 dark:text-maroon-200">
               {project.categoryLabel[lang]}
             </span>
             <h3 id="modal-title" className="mt-2 text-lg font-extrabold text-slate-900 sm:text-xl dark:text-white">
@@ -271,7 +271,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 active:scale-95 dark:border-slate-800 dark:hover:bg-slate-900"
           >
             <X className="h-4 w-4" />
           </button>
@@ -282,7 +282,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-              <div className="text-xs font-extrabold text-rose-600">
+              <div className="text-xs font-extrabold text-maroon-600 dark:text-maroon-300">
                 {lang === 'id' ? 'Kendala Awal' : 'Problem'}
               </div>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -290,7 +290,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-              <div className="text-xs font-extrabold text-blue-600">
+              <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                 {lang === 'id' ? 'Solusi Dibuat' : 'Solution'}
               </div>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -316,7 +316,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
+            className="min-h-[44px] rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
           >
             {lang === 'id' ? 'Tutup' : 'Close'}
           </button>
@@ -324,7 +324,7 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
             href={buildWhatsAppUrl(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700"
+            className="btn-maroon inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span>{lang === 'id' ? 'Mau Sistem Seperti Ini? Chat WA' : 'Build Similar on WhatsApp'}</span>

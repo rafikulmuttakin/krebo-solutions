@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
     en: 'Integrated Tech Solutions — Web, Mobile, Network, Server, AI Agents, IoT & Business',
   },
   location: 'Indonesia (Remote & On-Site)',
-  whatsappDisplay: '+62 851-3630-0808',
+  whatsappDisplay: '+62 851 3630 0808',
   whatsappNumber: '6285136300808',
   defaultWaGreeting: {
     id: 'Halo! Saya tertarik berkonsultasi mengenai pembuatan sistem/proyek teknologi (Website, Mobile, Jaringan, Server, AI Agent, IoT, atau Bisnis).',

@@ -13,6 +13,38 @@
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     overflow-x: clip;
   }
+
+  ::selection {
+    background-color: #5c0017;
+    color: #ffffff;
+  }
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-3xl border border-slate-200/95 bg-white ring-1 ring-slate-900/[0.04] shadow-[0_16px_36px_-10px_rgba(15,23,42,0.13),0_4px_12px_-2px_rgba(92,0,23,0.06)] dark:border-slate-800 dark:bg-slate-900 dark:ring-white/[0.05] dark:shadow-[0_18px_40px_-10px_rgba(0,0,0,0.65)];
+  }
+
+  .surface-card-sm {
+    @apply rounded-2xl border border-slate-200/95 bg-white ring-1 ring-slate-900/[0.03] shadow-[0_10px_24px_-6px_rgba(15,23,42,0.11),0_3px_8px_-2px_rgba(92,0,23,0.05)] dark:border-slate-800 dark:bg-slate-900 dark:ring-white/[0.04] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.55)];
+  }
+
+  .btn-maroon {
+    @apply bg-maroon-600 text-white border border-maroon-800/40 shadow-[0_10px_22px_-6px_rgba(92,0,23,0.50),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-300 ease-soft hover:-translate-y-0.5 hover:bg-maroon-700 hover:shadow-[0_16px_30px_-6px_rgba(92,0,23,0.58),inset_0_1px_0_rgba(255,255,255,0.25)] active:translate-y-0 active:scale-[0.98];
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -21,4 +53,32 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Soft scroll reveal */
+.reveal-soft {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-soft.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-soft,
+  .animate-panel-in,
+  .animate-modal-in,
+  .animate-breathe,
+  .animate-pulse-soft {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
